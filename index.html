@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE STUDIO | 더 스튜디오</title>
+  <meta name="description" content="더 스튜디오 - 카메라, 조명 등 전문 촬영 장비를 완비한 프리미엄 렌탈 스튜디오" />
+  <meta property="og:title" content="THE STUDIO | 더 스튜디오" />
+  <meta property="og:description" content="더 스튜디오 - 카메라, 조명 등 전문 촬영 장비를 완비한 프리미엄 렌탈 스튜디오" />
+  <meta property="og:type" content="website" />
+
+  <!-- CDN 외부 폰트: Google Fonts (Noto Sans KR, Montserrat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       [1] 디자인 토큰 & 공통 초기화 (VS Code에서 색상/너비를 한 번에 수정 가능)
+       ========================================================================== */
+    :root {
+      --color-brand-blue: #324b9a;
+      --color-brand-blue-hover: #263c80;
+      --color-text-primary: #222222;
+      --color-text-secondary: #555555;
+      --color-text-muted: #888888;
+      --color-bg-page: #ffffff;
+      --color-bg-card-caption: #efefef;
+      --color-bg-footer: #292c34;
+      --color-border-light: #e5e5e5;
+      --container-max-width: 1160px;
+      --transition-fast: 0.2s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      color: var(--color-text-primary);
+      background-color: var(--color-bg-page);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    ul,
+    ol {
+      list-style: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* 공통 컨테이너 */
+    .container {
+      width: 100%;
+      max-width: var(--container-max-width);
+      margin: 0 auto;
+    }
+
+    /* 스크린 리더 / 접근성 포커스 */
+    :focus-visible {
+      outline: 2px solid var(--color-brand-blue);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       [2] 헤더 & 내비게이션 (3단계 반응형 공통 + 모바일 기본)
+       ========================================================================== */
+    .site-header {
+      background-color: #ffffff;
+      position: relative;
+      z-index: 50;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      padding: 0 20px;
+    }
+
+    /* 브랜드 로고: THE(파랑) STUDIO(검정) */
+    .brand-logo {
+      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-logo .brand-the {
+      color: var(--color-brand-blue);
+    }
+
+    .brand-logo .brand-studio {
+      color: #222222;
+    }
+
+    /* 모바일 햄버거 버튼 */
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 8px;
+      border-radius: 4px;
+      transition: background-color var(--transition-fast);
+    }
+
+    .mobile-menu-btn:hover {
+      background-color: #f4f5f7;
+    }
+
+    .mobile-menu-btn img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    /* 데스크톱/태블릿 가로 내비게이션 (모바일에서는 숨김) */
+    .desktop-nav {
+      display: none;
+    }
+
+    /* 모바일 아코디언 드롭다운 내비게이션 */
+    .mobile-nav {
+      display: none;
+      background-color: var(--color-brand-blue);
+      width: 100%;
+    }
+
+    .mobile-nav.is-open {
+      display: block;
+    }
+
+    .mobile-nav-list li {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .mobile-nav-list li:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-nav-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 15px 20px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background-color var(--transition-fast);
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link.is-active {
+      background-color: var(--color-brand-blue-hover);
+    }
+
+    /* ==========================================================================
+       [3] 메인 페이지 섹션 (모바일 1단계 기본 레이아웃: 1단 구성)
+       ========================================================================== */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.is-active {
+      display: block;
+    }
+
+    /* 메인 히어로 배너 */
+    .hero-section {
+      width: 100%;
+    }
+
+    .hero-banner {
+      width: 100%;
+      overflow: hidden;
+      background-color: #e9e9e9;
+    }
+
+    .hero-banner img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* 안내 섹션 (예약 안내 / 포토 갤러리) */
+    .info-section {
+      padding: 36px 20px 28px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 6px;
+      transition: background-color var(--transition-fast);
+    }
+
+    .info-item:hover {
+      background-color: #f8f9fb;
+    }
+
+    .info-icon {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-icon img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
+    .info-text h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #222222;
+      margin-bottom: 6px;
+    }
+
+    .info-text p {
+      font-size: 13.5px;
+      color: #777777;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    /* 촬영 스튜디오 카드 섹션 (모바일: 1열) */
+    .cards-section {
+      padding: 12px 20px 44px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .studio-card {
+      background-color: var(--color-bg-card-caption);
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+      overflow: hidden;
+    }
+
+    .studio-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .studio-card-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: #dddddd;
+    }
+
+    .studio-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .studio-card:hover .studio-card-thumb img {
+      transform: scale(1.03);
+    }
+
+    .studio-card-body {
+      padding: 16px 14px 18px;
+    }
+
+    .studio-card-body h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #222222;
+      margin-bottom: 4px;
+    }
+
+    .studio-card-body p {
+      font-size: 13px;
+      color: #777777;
+    }
+
+    /* ==========================================================================
+       [4] 서브 페이지 스타일 (스튜디오 소개 / 예약 / 블로그 / 갤러리 / 오시는 길)
+       ========================================================================== */
+    .sub-hero {
+      width: 100%;
+    }
+
+    .sub-hero-inner {
+      position: relative;
+      overflow: hidden;
+      background-color: #2c2f36;
+    }
+
+    .sub-hero img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.68);
+    }
+
+    .sub-hero-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .sub-hero-overlay h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .sub-hero-overlay p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .sub-content {
+      padding: 36px 20px 56px;
+    }
+
+    .section-heading {
+      font-size: 20px;
+      font-weight: 700;
+      color: #222222;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--color-brand-blue);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-home-btn {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-brand-blue);
+      padding: 6px 12px;
+      border: 1px solid var(--color-brand-blue);
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: all var(--transition-fast);
+    }
+
+    .back-home-btn:hover {
+      background-color: var(--color-brand-blue);
+      color: #ffffff;
+    }
+
+    /* 스튜디오 소개 그리드 */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    .intro-article {
+      background-color: #f8f9fa;
+      border: 1px solid var(--color-border-light);
+      overflow: hidden;
+    }
+
+    .intro-article img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .intro-article-body {
+      padding: 20px;
+    }
+
+    .intro-article-body h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #222222;
+    }
+
+    .intro-article-body p {
+      font-size: 14px;
+      color: #555555;
+      line-height: 1.65;
+    }
+
+    .equipment-box {
+      margin-top: 32px;
+      padding: 24px 20px;
+      background-color: #f4f6fb;
+      border: 1px solid #dce2f2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .equipment-box-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .equipment-box-header img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .equipment-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      width: 100%;
+      font-size: 14px;
+      color: #444444;
+    }
+
+    /* 스튜디오 예약 폼 */
+    .reservation-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    .reservation-guide {
+      background-color: #f8f9fa;
+      border: 1px solid var(--color-border-light);
+      overflow: hidden;
+    }
+
+    .reservation-guide img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .reservation-guide-body {
+      padding: 20px;
+    }
+
+    .reservation-guide-body h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .reservation-guide-body li {
+      font-size: 14px;
+      color: #555555;
+      margin-bottom: 6px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .reservation-guide-body li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--color-brand-blue);
+      font-weight: 700;
+    }
+
+    .reservation-form-card {
+      background-color: #ffffff;
+      border: 1px solid var(--color-border-light);
+      padding: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #333333;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #222222;
+      background-color: #ffffff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-brand-blue);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px 20px;
+      background-color: var(--color-brand-blue);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: background-color var(--transition-fast);
+    }
+
+    .submit-btn:hover {
+      background-color: var(--color-brand-blue-hover);
+    }
+
+    .booking-list {
+      margin-top: 22px;
+      border-top: 1px solid var(--color-border-light);
+      padding-top: 16px;
+    }
+
+    .booking-list h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #333333;
+    }
+
+    .booking-item {
+      padding: 10px 12px;
+      background-color: #f4f6fb;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #333333;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .booking-delete-btn {
+      color: #999999;
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid #dddddd;
+      border-radius: 3px;
+      background-color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .booking-delete-btn:hover {
+      color: #d32f2f;
+      border-color: #d32f2f;
+    }
+
+    /* 포토 갤러리 슬라이더 & 썸네일 */
+    .gallery-slider {
+      position: relative;
+      background-color: #141518;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .gallery-stage {
+      width: 100%;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #111111;
+    }
+
+    .gallery-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition-fast);
+    }
+
+    .slider-btn:hover {
+      background-color: rgba(0, 0, 0, 0.78);
+    }
+
+    .slider-btn.prev {
+      left: 12px;
+    }
+
+    .slider-btn.next {
+      right: 12px;
+    }
+
+    .slider-btn img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .gallery-caption {
+      background-color: #22252b;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .gallery-thumb-btn {
+      border: 2px solid transparent;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background-color: #222222;
+      opacity: 0.65;
+      transition: opacity var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .gallery-thumb-btn.is-active,
+    .gallery-thumb-btn:hover {
+      opacity: 1;
+      border-color: var(--color-brand-blue);
+    }
+
+    .gallery-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 블로그 리스트 */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .blog-card {
+      border: 1px solid var(--color-border-light);
+      background-color: #ffffff;
+      overflow: hidden;
+    }
+
+    .blog-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .blog-card-body {
+      padding: 18px;
+    }
+
+    .blog-date {
+      font-size: 12px;
+      color: var(--color-brand-blue);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .blog-card-body h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .blog-card-body p {
+      font-size: 13.5px;
+      color: #666666;
+    }
+
+    /* 오시는 길 */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .location-card {
+      border: 1px solid var(--color-border-light);
+      padding: 22px;
+      background-color: #f8f9fa;
+    }
+
+    .location-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #222222;
+    }
+
+    .location-row {
+      padding: 10px 0;
+      border-bottom: 1px solid #e5e5e5;
+      font-size: 14px;
+      color: #444444;
+    }
+
+    .location-row:last-child {
+      border-bottom: none;
+    }
+
+    .location-row strong {
+      display: inline-block;
+      min-width: 82px;
+      color: #222222;
+    }
+
+    .copy-addr-btn {
+      margin-top: 14px;
+      padding: 9px 14px;
+      background-color: var(--color-brand-blue);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: background-color var(--transition-fast);
+    }
+
+    .copy-addr-btn:hover {
+      background-color: var(--color-brand-blue-hover);
+    }
+
+    /* ==========================================================================
+       [5] 푸터 (모바일 1단 -> 태블릿/웹 3단)
+       ========================================================================== */
+    .site-footer {
+      width: 100%;
+    }
+
+    .footer-box {
+      background-color: var(--color-bg-footer);
+      color: #d6d8de;
+      padding: 32px 20px;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .footer-cs h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .footer-cs p {
+      font-size: 14px;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .footer-info {
+      text-align: left;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: #e0e2e8;
+      margin-bottom: 14px;
+    }
+
+    .footer-links button {
+      color: #e0e2e8;
+      font-size: 13px;
+      padding: 0;
+    }
+
+    .footer-links button:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-links .divider {
+      color: #7c818e;
+    }
+
+    .footer-address {
+      font-size: 12.5px;
+      color: #c5c8d0;
+      line-height: 1.75;
+    }
+
+    .footer-sns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sns-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .sns-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .sns-btn img {
+      width: 34px;
+      height: 34px;
+      object-fit: cover;
+    }
+
+    /* ==========================================================================
+       [6] 모달 창 (안내 / 정책 / 알림용)
+       ========================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      background-color: var(--color-brand-blue);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-close-btn {
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1;
+      padding: 4px 8px;
+    }
+
+    .modal-body {
+      padding: 22px 20px;
+      font-size: 14px;
+      color: #444444;
+      line-height: 1.7;
+    }
+
+    .modal-footer {
+      padding: 12px 20px 18px;
+      text-align: right;
+    }
+
+    .modal-confirm-btn {
+      padding: 8px 18px;
+      background-color: var(--color-brand-blue);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       [7] 반응형 2단계: 태블릿 (Tablet: 768px ~ 1023px)
+       - 가로 내비게이션 표시, 햄버거 숨김
+       - 안내 섹션 2열, 스튜디오 카드 2x2 그리드
+       - 푸터 3단 배치 (좌 고객센터 / 중 회사정보 / 우 SNS)
+       ========================================================================== */
+    @media (min-width: 768px) {
+      .header-inner {
+        height: 76px;
+        padding: 0 24px;
+      }
+
+      .brand-logo {
+        font-size: 24px;
+      }
+
+      .mobile-menu-btn,
+      .mobile-nav {
+        display: none !important;
+      }
+
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .desktop-nav-link {
+        font-size: 14.5px;
+        font-weight: 500;
+        color: #333333;
+        padding: 6px 2px;
+        position: relative;
+        white-space: nowrap;
+        transition: color var(--transition-fast);
+      }
+
+      .desktop-nav-link:hover,
+      .desktop-nav-link.is-active {
+        color: var(--color-brand-blue);
+        font-weight: 700;
+      }
+
+      .desktop-nav-link.is-active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -2px;
+        height: 2px;
+        background-color: var(--color-brand-blue);
+      }
+
+      .hero-banner img {
+        height: 360px;
+      }
+
+      .info-section {
+        padding: 44px 24px 32px;
+      }
+
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+
+      .cards-section {
+        padding: 14px 24px 56px;
+      }
+
+      /* 태블릿 핵심: 2열 x 2행 그리드 */
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .sub-hero img {
+        height: 240px;
+      }
+
+      .sub-hero-overlay h1 {
+        font-size: 30px;
+      }
+
+      .sub-content {
+        padding: 44px 24px 64px;
+      }
+
+      .intro-grid,
+      .reservation-layout,
+      .blog-grid,
+      .location-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .equipment-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-stage {
+        height: 430px;
+      }
+
+      .footer-box {
+        padding: 36px 28px;
+      }
+
+      .footer-grid {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .footer-info {
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
+    /* ==========================================================================
+       [8] 반응형 3단계: 웹 / 데스크톱 (Desktop: 1024px 이상)
+       - 1160px 중앙 정렬 컨테이너 (헤더 / 히어로 / 카드 / 푸터 폭 통일)
+       - 스튜디오 카드 4열 1행 그리드
+       ========================================================================== */
+    @media (min-width: 1024px) {
+      .header-inner {
+        height: 84px;
+        padding: 0 20px;
+      }
+
+      .desktop-nav {
+        gap: 44px;
+      }
+
+      .desktop-nav-link {
+        font-size: 15px;
+      }
+
+      /* 데스크톱에서는 히어로 배너와 푸터도 1160px 컨테이너 폭에 맞춤 */
+      .hero-section {
+        padding: 0 20px;
+      }
+
+      .hero-banner {
+        max-width: var(--container-max-width);
+        margin: 0 auto;
+      }
+
+      .hero-banner img {
+        height: 470px;
+      }
+
+      .info-section {
+        padding: 52px 20px 38px;
+      }
+
+      .info-grid {
+        gap: 56px;
+      }
+
+      .cards-section {
+        padding: 14px 20px 64px;
+      }
+
+      /* 데스크톱 핵심: 4열 x 1행 그리드 */
+      .cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .sub-hero {
+        padding: 0 20px;
+        background-color: transparent;
+      }
+
+      .sub-hero-inner {
+        max-width: var(--container-max-width);
+        margin: 0 auto;
+        position: relative;
+        overflow: hidden;
+        background-color: #2c2f36;
+      }
+
+      .sub-hero img {
+        height: 270px;
+      }
+
+      .sub-content {
+        padding: 48px 20px 72px;
+      }
+
+      .blog-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .gallery-stage {
+        height: 520px;
+      }
+
+      .site-footer {
+        padding: 0 20px 32px;
+      }
+
+      .footer-box {
+        max-width: var(--container-max-width);
+        margin: 0 auto;
+        padding: 36px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       상단 헤더 (로고 + 웹/태블릿 가로 메뉴 + 모바일 햄버거 버튼)
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" data-page="home" aria-label="THE STUDIO 메인으로 이동">
+        <span class="brand-the">THE</span>
+        <span class="brand-studio">STUDIO</span>
+      </a>
+
+      <!-- 웹 & 태블릿용 가로 내비게이션 -->
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <a href="#intro" class="desktop-nav-link" data-page="intro">스튜디오 소개</a>
+        <a href="#reservation" class="desktop-nav-link" data-page="reservation">스튜디오 예약</a>
+        <a href="#blog" class="desktop-nav-link" data-page="blog">블로그</a>
+        <a href="#gallery" class="desktop-nav-link" data-page="gallery">포토 갤러리</a>
+        <a href="#location" class="desktop-nav-link" data-page="location">오시는 길</a>
+      </nav>
+
+      <!-- 모바일용 햄버거 메뉴 버튼 -->
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+      >
+        <img src="assets/aistudio/menu_cc0ede05.png" alt="메뉴 아이콘" onerror="handleImgFallback(this)" />
+      </button>
+    </div>
+
+    <!-- 모바일용 드롭다운 메뉴 -->
+    <nav id="mobileNav" class="mobile-nav" aria-label="모바일 주 메뉴">
+      <ul class="mobile-nav-list">
+        <li><button type="button" class="mobile-nav-link" data-page="intro">스튜디오 소개</button></li>
+        <li><button type="button" class="mobile-nav-link" data-page="reservation">스튜디오 예약</button></li>
+        <li><button type="button" class="mobile-nav-link" data-page="blog">블로그</button></li>
+        <li><button type="button" class="mobile-nav-link" data-page="gallery">포토 갤러리</button></li>
+        <li><button type="button" class="mobile-nav-link" data-page="location">오시는 길</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         [뷰 1] 메인 홈 화면 (첨부된 웹 / 태블릿 / 모바일 3단계 시안 구현)
+         ====================================================================== -->
+    <section id="view-home" class="page-view is-active" aria-label="메인 화면">
+      <!-- 메인 배너 이미지 -->
+      <div class="hero-section">
+        <div class="hero-banner">
+          <img
+            src="assets/aistudio/main_54718f31.jpg"
+            alt="더 스튜디오 전문 촬영 조명 및 호리존 스튜디오 전경"
+            onerror="handleImgFallback(this)"
+          />
+        </div>
+      </div>
+
+      <!-- 예약 안내 & 포토 갤러리 2단 안내 영역 -->
+      <div class="container info-section">
+        <div class="info-grid">
+          <div class="info-item" data-page="reservation" role="button" tabindex="0">
+            <div class="info-icon">
+              <img src="assets/aistudio/icon1_b7d74e95.png" alt="예약 안내 아이콘" onerror="handleImgFallback(this)" />
+            </div>
+            <div class="info-text">
+              <h2>예약 안내</h2>
+              <p>스튜디오 대여는 사전에 인터넷 예약을 하셔야 합니다. 예약은 1일 이전까지 가능합니다.</p>
+            </div>
+          </div>
+
+          <div class="info-item" data-page="gallery" role="button" tabindex="0">
+            <div class="info-icon">
+              <img src="assets/aistudio/icon2_1acb93a4.png" alt="포토 갤러리 아이콘" onerror="handleImgFallback(this)" />
+            </div>
+            <div class="info-text">
+              <h2>포토 갤러리</h2>
+              <p>취업 사진, 가족 사진, 프로필 사진, 우정 사진 등 개인 또는 단체가 이용할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 촬영 스튜디오 4종 카드 (웹 4열 / 태블릿 2열 / 모바일 1열) -->
+      <div class="container cards-section">
+        <div class="cards-grid">
+          <article class="studio-card" data-page="intro" role="button" tabindex="0">
+            <div class="studio-card-thumb">
+              <img src="assets/aistudio/image1_349754e3.jpg" alt="촬영 스튜디오 A룸 호리존" onerror="handleImgFallback(this)" />
+            </div>
+            <div class="studio-card-body">
+              <h3>촬영 스튜디오</h3>
+              <p>카메라, 조명 등 촬영 장비 완비</p>
+            </div>
+          </article>
+
+          <article class="studio-card" data-page="intro" role="button" tabindex="0">
+            <div class="studio-card-thumb">
+              <img src="assets/aistudio/image2_8bfa5c60.jpg" alt="촬영 스튜디오 B룸 제품 촬영존" onerror="handleImgFallback(this)" />
+            </div>
+            <div class="studio-card-body">
+              <h3>촬영 스튜디오</h3>
+              <p>카메라, 조명 등 촬영 장비 완비</p>
+            </div>
+          </article>
+
+          <article class="studio-card" data-page="intro" role="button" tabindex="0">
+            <div class="studio-card-thumb">
+              <img src="assets/aistudio/image3_7d4e105d.jpg" alt="촬영 스튜디오 C룸 아트월 공간" onerror="handleImgFallback(this)" />
+            </div>
+            <div class="studio-card-body">
+              <h3>촬영 스튜디오</h3>
+              <p>카메라, 조명 등 촬영 장비 완비</p>
+            </div>
+          </article>
+
+          <article class="studio-card" data-page="intro" role="button" tabindex="0">
+            <div class="studio-card-thumb">
+              <img src="assets/aistudio/image4_f383cd98.jpg" alt="촬영 스튜디오 D룸 클래식 계단 홀" onerror="handleImgFallback(this)" />
+            </div>
+            <div class="studio-card-body">
+              <h3>촬영 스튜디오</h3>
+              <p>카메라, 조명 등 촬영 장비 완비</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         [뷰 2] 스튜디오 소개 서브 페이지
+         ====================================================================== -->
+    <section id="view-intro" class="page-view" aria-label="스튜디오 소개">
+      <div class="sub-hero">
+        <div class="sub-hero-inner">
+          <img src="assets/aistudio/sub_intro_8c7d9499.jpg" alt="스튜디오 소개 상단 배너" onerror="handleImgFallback(this)" />
+          <div class="sub-hero-overlay">
+            <h1>스튜디오 소개</h1>
+            <p>자연광과 프로페셔널 조명이 어우러진 THE STUDIO의 공간</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container sub-content">
+        <div class="section-heading">
+          <span>공간 및 시설 안내</span>
+          <button type="button" class="back-home-btn" data-page="home">메인으로</button>
+        </div>
+
+        <div class="intro-grid">
+          <article class="intro-article">
+            <img src="assets/aistudio/intro1_e956725d.jpg" alt="모던 라운지 및 대기 공간" onerror="handleImgFallback(this)" />
+            <div class="intro-article-body">
+              <h3>모던 라운지 &amp; 컨셉 스튜디오</h3>
+              <p>감각적인 컬러와 모던한 가구가 배치된 컨셉 룸으로 인물 프로필, 패션 화보, 브랜드 룩북 촬영에 최적화되어 있습니다.</p>
+            </div>
+          </article>
+
+          <article class="intro-article">
+            <img src="assets/aistudio/intro2_b268759c.jpg" alt="프라이빗 미팅 및 휴식 공간" onerror="handleImgFallback(this)" />
+            <div class="intro-article-body">
+              <h3>편안한 휴식 &amp; 메이크업 라운지</h3>
+              <p>촬영 전후 클라이언트와 스태프가 여유롭게 커피를 마시며 시안을 점검하고 휴식을 취할 수 있는 전용 공간입니다.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="equipment-box">
+          <div class="equipment-box-header">
+            <img src="assets/aistudio/icon3_4718d665.png" alt="조명 장비 아이콘" onerror="handleImgFallback(this)" />
+            <div>
+              <h3>보유 촬영 장비 및 지원 시설</h3>
+            </div>
+          </div>
+          <ul class="equipment-list">
+            <li>• 스트로보 조명 4대 (소프트박스, 옥타박스, 뷰티디시 포함)</li>
+            <li>• 지속광 LED 패널 및 컬러 젤 필터 세트</li>
+            <li>• 풀프레임 DSLR / 미러리스 카메라 및 삼각대 대여 가능</li>
+            <li>• 전신 거울, 스팀 다리미, 탈의실 및 파우더룸 완비</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         [뷰 3] 스튜디오 예약 서브 페이지
+         ====================================================================== -->
+    <section id="view-reservation" class="page-view" aria-label="스튜디오 예약">
+      <div class="sub-hero">
+        <div class="sub-hero-inner">
+          <img src="assets/aistudio/sub_reservation_24732dea.jpg" alt="스튜디오 예약 상단 배너" onerror="handleImgFallback(this)" />
+          <div class="sub-hero-overlay">
+            <h1>스튜디오 예약</h1>
+            <p>원하시는 날짜와 스튜디오 룸을 간편하게 예약하세요</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container sub-content">
+        <div class="section-heading">
+          <span>인터넷 사전 예약</span>
+          <button type="button" class="back-home-btn" data-page="home">메인으로</button>
+        </div>
+
+        <div class="reservation-layout">
+          <div class="reservation-guide">
+            <img src="assets/aistudio/3217-6_6133af99.png" alt="무대 조명 스튜디오" onerror="handleImgFallback(this)" />
+            <div class="reservation-guide-body">
+              <h3>이용 및 예약 유의사항</h3>
+              <ul>
+                <li>스튜디오 대여는 사전에 인터넷 예약을 하셔야 합니다.</li>
+                <li>예약 변경 및 취소는 이용일 1일 이전까지 가능합니다.</li>
+                <li>기본 대여 시간은 2시간부터이며, 기본 인원은 4인 기준입니다.</li>
+                <li>문의 전화: 고객센터 1588-1588 (09:00 ~ 19:00)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="reservation-form-card">
+            <form id="reservationForm">
+              <div class="form-group">
+                <label for="resRoom">희망 스튜디오</label>
+                <select id="resRoom" required>
+                  <option value="A룸 (화이트 호리존)">A룸 (화이트 호리존)</option>
+                  <option value="B룸 (내추럴 자연광)">B룸 (내추럴 자연광)</option>
+                  <option value="C룸 (모던 아트월)">C룸 (모던 아트월)</option>
+                  <option value="D룸 (클래식 홀)">D룸 (클래식 홀)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="resDate">예약 날짜</label>
+                <input type="date" id="resDate" required />
+              </div>
+              <div class="form-group">
+                <label for="resTime">이용 시간</label>
+                <select id="resTime" required>
+                  <option value="오전 (09:00 ~ 12:00)">오전 (09:00 ~ 12:00)</option>
+                  <option value="오후 (13:00 ~ 16:00)">오후 (13:00 ~ 16:00)</option>
+                  <option value="저녁 (17:00 ~ 20:00)">저녁 (17:00 ~ 20:00)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="resName">예약자 성함</label>
+                <input type="text" id="resName" placeholder="홍길동" required />
+              </div>
+              <div class="form-group">
+                <label for="resPhone">연락처</label>
+                <input type="tel" id="resPhone" placeholder="010-1234-5678" required />
+              </div>
+              <button type="submit" class="submit-btn">예약 신청하기</button>
+            </form>
+
+            <div class="booking-list" id="bookingListWrap">
+              <h4>나의 최근 예약 내역</h4>
+              <div id="bookingList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         [뷰 4] 블로그 서브 페이지
+         ====================================================================== -->
+    <section id="view-blog" class="page-view" aria-label="블로그">
+      <div class="sub-hero">
+        <div class="sub-hero-inner">
+          <img src="assets/aistudio/sub_intro_8c7d9499.jpg" alt="더 스튜디오 블로그 배너" onerror="handleImgFallback(this)" />
+          <div class="sub-hero-overlay">
+            <h1>THE STUDIO 블로그</h1>
+            <p>촬영 팁과 스튜디오의 새로운 소식을 만나보세요</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container sub-content">
+        <div class="section-heading">
+          <span>스튜디오 이야기</span>
+          <button type="button" class="back-home-btn" data-page="home">메인으로</button>
+        </div>
+
+        <div class="blog-grid">
+          <article class="blog-card">
+            <img src="assets/aistudio/image1_349754e3.jpg" alt="호리존 인물 촬영 노하우" onerror="handleImgFallback(this)" />
+            <div class="blog-card-body">
+              <div class="blog-date">촬영 가이드</div>
+              <h3>호리존 배경에서 인물 사진 선명하게 담기</h3>
+              <p>키 라이트와 필 라이트의 비율을 조절해 그림자를 부드럽게 정리하는 기본 조명 세팅 방법을 소개합니다.</p>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <img src="assets/aistudio/image2_8bfa5c60.jpg" alt="소품 연출 팁" onerror="handleImgFallback(this)" />
+            <div class="blog-card-body">
+              <div class="blog-date">소품 큐레이션</div>
+              <h3>계절감을 살리는 테이블 데코와 플랫레이</h3>
+              <p>모래, 밀짚모자, 빈티지 앨범 등 다양한 소품을 활용해 감성적인 제품 컷을 완성하는 구도 팁입니다.</p>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <img src="assets/aistudio/image4_f383cd98.jpg" alt="실내 건축 공간 촬영" onerror="handleImgFallback(this)" />
+            <div class="blog-card-body">
+              <div class="blog-date">공간 활용</div>
+              <h3>자연광이 들어오는 계단 홀 웨딩·가족 스냅</h3>
+              <p>오전과 오후 시간대별로 달라지는 창가 채광을 활용한 D룸 촬영 사례를 확인해 보세요.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         [뷰 5] 포토 갤러리 서브 페이지 (슬라이더 + 썸네일)
+         ====================================================================== -->
+    <section id="view-gallery" class="page-view" aria-label="포토 갤러리">
+      <div class="sub-hero">
+        <div class="sub-hero-inner">
+          <img src="assets/aistudio/sub_reservation_24732dea.jpg" alt="포토 갤러리 상단 배너" onerror="handleImgFallback(this)" />
+          <div class="sub-hero-overlay">
+            <h1>포토 갤러리</h1>
+            <p>취업, 가족, 프로필, 우정, 아티스트 악기 스튜디오 포트폴리오</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container sub-content">
+        <div class="section-heading">
+          <span>대표 포트폴리오</span>
+          <button type="button" class="back-home-btn" data-page="home">메인으로</button>
+        </div>
+
+        <div class="gallery-slider" aria-roledescription="carousel">
+          <div class="gallery-stage">
+            <img id="galleryMainImg" src="assets/aistudio/photo1_25e747d1.jpg" alt="클래식 색소폰 스튜디오 촬영" onerror="handleImgFallback(this)" />
+          </div>
+
+          <button type="button" id="galleryPrevBtn" class="slider-btn prev" aria-label="이전 사진">
+            <img src="assets/aistudio/pre_c133a7da.png" alt="이전" onerror="handleImgFallback(this)" />
+          </button>
+
+          <button type="button" id="galleryNextBtn" class="slider-btn next" aria-label="다음 사진">
+            <img src="assets/aistudio/next_2f968d78.png" alt="다음" onerror="handleImgFallback(this)" />
+          </button>
+
+          <div class="gallery-caption">
+            <span id="galleryCaptionText">01. 클래식 블랙 &amp; 골드 색소폰 프로필</span>
+            <span id="galleryCounterText">1 / 5</span>
+          </div>
+        </div>
+
+        <div class="gallery-thumbs" id="galleryThumbs">
+          <button type="button" class="gallery-thumb-btn is-active" data-index="0" aria-label="1번 사진 보기">
+            <img src="assets/aistudio/photo1_25e747d1.jpg" alt="색소폰" onerror="handleImgFallback(this)" />
+          </button>
+          <button type="button" class="gallery-thumb-btn" data-index="1" aria-label="2번 사진 보기">
+            <img src="assets/aistudio/photo2_fc384499.jpg" alt="어쿠스틱 기타" onerror="handleImgFallback(this)" />
+          </button>
+          <button type="button" class="gallery-thumb-btn" data-index="2" aria-label="3번 사진 보기">
+            <img src="assets/aistudio/photo3_3dae65d5.jpg" alt="빈티지 마이크와 헤드폰" onerror="handleImgFallback(this)" />
+          </button>
+          <button type="button" class="gallery-thumb-btn" data-index="3" aria-label="4번 사진 보기">
+            <img src="assets/aistudio/photo4_2e52831d.jpg" alt="플루트 클로즈업" onerror="handleImgFallback(this)" />
+          </button>
+          <button type="button" class="gallery-thumb-btn" data-index="4" aria-label="5번 사진 보기">
+            <img src="assets/aistudio/photo5_e159c128.jpg" alt="플루트 디테일" onerror="handleImgFallback(this)" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         [뷰 6] 오시는 길 서브 페이지
+         ====================================================================== -->
+    <section id="view-location" class="page-view" aria-label="오시는 길">
+      <div class="sub-hero">
+        <div class="sub-hero-inner">
+          <img src="assets/aistudio/sub_intro_8c7d9499.jpg" alt="오시는 길 상단 배너" onerror="handleImgFallback(this)" />
+          <div class="sub-hero-overlay">
+            <h1>오시는 길</h1>
+            <p>경기도 용인시 수지구 정평로 123 THE STUDIO</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container sub-content">
+        <div class="section-heading">
+          <span>위치 및 교통 안내</span>
+          <button type="button" class="back-home-btn" data-page="home">메인으로</button>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-card">
+            <h3>스튜디오 기본 정보</h3>
+            <div class="location-row"><strong>주소</strong> 경기도 용인시 수지구 정평로 123</div>
+            <div class="location-row"><strong>대표전화</strong> 1588-1588</div>
+            <div class="location-row"><strong>이메일</strong> photo@korea.com</div>
+            <div class="location-row"><strong>운영시간</strong> 매일 09:00 ~ 21:00 (사전 예약제)</div>
+            <button type="button" id="copyAddressBtn" class="copy-addr-btn">주소 복사하기</button>
+          </div>
+
+          <div class="location-card">
+            <h3>교통 및 주차 안내</h3>
+            <div class="location-row"><strong>지하철</strong> 신분당선 수지구청역 도보 10분</div>
+            <div class="location-row"><strong>버스</strong> 정평중학교 정류장 하차 도보 3분</div>
+            <div class="location-row"><strong>주차안내</strong> 건물 지하 1층 무료 주차 (최대 3시간 지원)</div>
+            <div class="location-row"><strong>장비반입</strong> 화물 엘리베이터 및 전용 하역장 이용 가능</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       하단 푸터 (고객센터 / 회사 정보 및 저작권 / SNS 아이콘)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-box">
+      <div class="footer-grid">
+        <div class="footer-cs">
+          <h3>고객센터</h3>
+          <p>Tel : 1588-1588</p>
+        </div>
+
+        <div class="footer-info">
+          <div class="footer-links">
+            <button type="button" data-modal="company">회사소개</button>
+            <span class="divider">|</span>
+            <button type="button" data-modal="privacy">개인정보처리방침</button>
+            <span class="divider">|</span>
+            <button type="button" data-modal="terms">이용약관</button>
+            <span class="divider">|</span>
+            <button type="button" data-modal="partner">제휴안내</button>
+          </div>
+          <div class="footer-address">
+            주소 : 경기도 용인시 수지구 정평로 123<br />
+            email : photo@korea.com<br />
+            COPYRIGHT ⓒ 2021 The 스튜디오. ALL RIGHTS RESERVED.
+          </div>
+        </div>
+
+        <div class="footer-sns">
+          <button type="button" class="sns-btn" data-modal="facebook" aria-label="페이스북 바로가기">
+            <img src="assets/aistudio/facebook_e1085f1d.png" alt="페이스북" onerror="handleImgFallback(this)" />
+          </button>
+          <button type="button" class="sns-btn" data-page="blog" aria-label="블로그 바로가기">
+            <img src="assets/aistudio/blog_26e92532.png" alt="블로그" onerror="handleImgFallback(this)" />
+          </button>
+          <button type="button" class="sns-btn" data-modal="instagram" aria-label="인스타그램 바로가기">
+            <img src="assets/aistudio/instagram_93fd9955.png" alt="인스타그램" onerror="handleImgFallback(this)" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       공통 안내 모달 (푸터 링크 / 예약 확인 / 알림)
+       ======================================================================== -->
+  <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modalTitle">안내</h3>
+        <button type="button" id="modalCloseBtn" class="modal-close-btn" aria-label="닫기">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="modalConfirmBtn" class="modal-confirm-btn">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       순수 바닐라 JavaScript (프레임워크 없음 · 더블 클릭 및 즉시 배포 가능)
+       ======================================================================== -->
+  <script>
+    /**
+     * 로컬 파일 직접 열기(file://) 및 정적 호스팅(Vercel/Netlify/GitHub) 모두에서
+     * 이미지 경로를 자동으로 보정하는 함수
+     */
+    function handleImgFallback(imgElement) {
+      if (imgElement.dataset.fallbackTried) return;
+      imgElement.dataset.fallbackTried = '1';
+      var currentSrc = imgElement.getAttribute('src');
+      if (currentSrc && currentSrc.indexOf('public/') !== 0) {
+        imgElement.src = 'public/' + currentSrc;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      /* 1. 모바일 햄버거 메뉴 토글 */
+      var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      var mobileNav = document.getElementById('mobileNav');
+
+      function closeMobileMenu() {
+        mobileNav.classList.remove('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      mobileMenuBtn.addEventListener('click', function () {
+        var isOpen = mobileNav.classList.toggle('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      /* 2. 페이지(뷰) 전환 로직 */
+      var pageViews = document.querySelectorAll('.page-view');
+      var pageTriggers = document.querySelectorAll('[data-page]');
+      var desktopLinks = document.querySelectorAll('.desktop-nav-link');
+      var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function showPage(pageName, updateHash) {
+        var targetId = 'view-' + pageName;
+        var targetView = document.getElementById(targetId);
+        if (!targetView) {
+          pageName = 'home';
+          targetView = document.getElementById('view-home');
+        }
+
+        pageViews.forEach(function (view) {
+          view.classList.toggle('is-active', view.id === targetView.id);
+        });
+
+        desktopLinks.forEach(function (link) {
+          link.classList.toggle('is-active', link.getAttribute('data-page') === pageName);
+        });
+
+        mobileLinks.forEach(function (link) {
+          link.classList.toggle('is-active', link.getAttribute('data-page') === pageName);
+        });
+
+        closeMobileMenu();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (updateHash && window.location.hash !== '#' + pageName) {
+          history.replaceState(null, '', '#' + pageName);
+        }
+      }
+
+      pageTriggers.forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          var targetPage = el.getAttribute('data-page');
+          showPage(targetPage, true);
+        });
+
+        // 키보드 접근성 (Enter / Space)
+        if (el.getAttribute('role') === 'button') {
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              showPage(el.getAttribute('data-page'), true);
+            }
+          });
+        }
+      });
+
+      // 초기 URL 해시 확인
+      var initialHash = window.location.hash.replace('#', '');
+      if (initialHash) {
+        showPage(initialHash, false);
+      }
+
+      /* 3. 포토 갤러리 슬라이더 */
+      var galleryItems = [
+        {
+          src: 'assets/aistudio/photo1_25e747d1.jpg',
+          caption: '01. 클래식 블랙 & 골드 색소폰 프로필'
+        },
+        {
+          src: 'assets/aistudio/photo2_fc384499.jpg',
+          caption: '02. 어쿠스틱 기타 사운드홀 클로즈업'
+        },
+        {
+          src: 'assets/aistudio/photo3_3dae65d5.jpg',
+          caption: '03. 빈티지 콘덴서 마이크 & 헤드폰'
+        },
+        {
+          src: 'assets/aistudio/photo4_2e52831d.jpg',
+          caption: '04. 실버 플루트 심도 매크로 촬영'
+        },
+        {
+          src: 'assets/aistudio/photo5_e159c128.jpg',
+          caption: '05. 메탈 키 메커니즘 디테일 샷'
+        }
+      ];
+
+      var currentGalleryIndex = 0;
+      var galleryMainImg = document.getElementById('galleryMainImg');
+      var galleryCaptionText = document.getElementById('galleryCaptionText');
+      var galleryCounterText = document.getElementById('galleryCounterText');
+      var galleryThumbBtns = document.querySelectorAll('.gallery-thumb-btn');
+
+      function renderGallerySlide(index) {
+        currentGalleryIndex = (index + galleryItems.length) % galleryItems.length;
+        var item = galleryItems[currentGalleryIndex];
+
+        delete galleryMainImg.dataset.fallbackTried;
+        galleryMainImg.src = item.src;
+        galleryMainImg.alt = item.caption;
+        galleryCaptionText.textContent = item.caption;
+        galleryCounterText.textContent = (currentGalleryIndex + 1) + ' / ' + galleryItems.length;
+
+        galleryThumbBtns.forEach(function (btn, idx) {
+          btn.classList.toggle('is-active', idx === currentGalleryIndex);
+        });
+      }
+
+      document.getElementById('galleryPrevBtn').addEventListener('click', function () {
+        renderGallerySlide(currentGalleryIndex - 1);
+      });
+
+      document.getElementById('galleryNextBtn').addEventListener('click', function () {
+        renderGallerySlide(currentGalleryIndex + 1);
+      });
+
+      galleryThumbBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderGallerySlide(Number(btn.getAttribute('data-index')));
+        });
+      });
+
+      /* 4. 스튜디오 예약 폼 (브라우저 localStorage 저장) */
+      var reservationForm = document.getElementById('reservationForm');
+      var bookingListEl = document.getElementById('bookingList');
+      var resDateInput = document.getElementById('resDate');
+
+      // 기본 날짜를 내일로 설정
+      var tomorrow = new Date(Date.now() + 86400000);
+      resDateInput.value = tomorrow.toISOString().split('T')[0];
+
+      function getSavedBookings() {
+        try {
+          return JSON.parse(localStorage.getItem('the_studio_bookings') || '[]');
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveBookings(list) {
+        try {
+          localStorage.setItem('the_studio_bookings', JSON.stringify(list));
+        } catch (err) {
+          // 프라이빗 모드 등 저장 불가 환경 무시
+        }
+      }
+
+      function renderBookings() {
+        var bookings = getSavedBookings();
+        bookingListEl.innerHTML = '';
+
+        if (bookings.length === 0) {
+          var emptyMsg = document.createElement('p');
+          emptyMsg.style.fontSize = '13px';
+          emptyMsg.style.color = '#888888';
+          emptyMsg.textContent = '아직 등록된 예약 내역이 없습니다.';
+          bookingListEl.appendChild(emptyMsg);
+          return;
+        }
+
+        bookings.forEach(function (item, idx) {
+          var row = document.createElement('div');
+          row.className = 'booking-item';
+
+          var infoSpan = document.createElement('span');
+          infoSpan.textContent = item.date + ' · ' + item.time + ' · ' + item.room + ' (' + item.name + ')';
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'booking-delete-btn';
+          delBtn.textContent = '취소';
+          delBtn.addEventListener('click', function () {
+            var updated = getSavedBookings();
+            updated.splice(idx, 1);
+            saveBookings(updated);
+            renderBookings();
+          });
+
+          row.appendChild(infoSpan);
+          row.appendChild(delBtn);
+          bookingListEl.appendChild(row);
+        });
+      }
+
+      reservationForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var newBooking = {
+          room: document.getElementById('resRoom').value,
+          date: document.getElementById('resDate').value,
+          time: document.getElementById('resTime').value,
+          name: document.getElementById('resName').value.trim(),
+          phone: document.getElementById('resPhone').value.trim()
+        };
+
+        var bookings = getSavedBookings();
+        bookings.unshift(newBooking);
+        saveBookings(bookings);
+        renderBookings();
+
+        openModal(
+          '예약 신청 완료',
+          newBooking.name + '님의 [' + newBooking.room + '] 예약이 접수되었습니다.<br>' +
+          '일시: ' + newBooking.date + ' ' + newBooking.time + '<br>' +
+          '확인 문의: 1588-1588'
+        );
+        reservationForm.reset();
+        resDateInput.value = tomorrow.toISOString().split('T')[0];
+      });
+
+      renderBookings();
+
+      /* 5. 오시는 길 주소 복사 */
+      document.getElementById('copyAddressBtn').addEventListener('click', function () {
+        var address = '경기도 용인시 수지구 정평로 123';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(address).then(function () {
+            openModal('주소 복사', '스튜디오 주소가 클립보드에 복사되었습니다.<br><strong>' + address + '</strong>');
+          }).catch(function () {
+            openModal('주소 안내', '<strong>' + address + '</strong>');
+          });
+        } else {
+          openModal('주소 안내', '<strong>' + address + '</strong>');
+        }
+      });
+
+      /* 6. 모달 제어 (푸터 정책 링크 및 SNS 안내) */
+      var infoModal = document.getElementById('infoModal');
+      var modalTitle = document.getElementById('modalTitle');
+      var modalBody = document.getElementById('modalBody');
+
+      var modalContents = {
+        company: {
+          title: '회사소개',
+          body: '<strong>THE STUDIO(더 스튜디오)</strong>는 경기도 용인시 수지구에 위치한 전문 촬영 렌탈 스튜디오입니다. 최신 카메라와 조명 장비를 갖추고 있어 개인 프로필부터 상업 화보까지 폭넓은 촬영이 가능합니다.'
+        },
+        privacy: {
+          title: '개인정보처리방침',
+          body: '더 스튜디오는 스튜디오 예약 및 고객 상담을 위해 최소한의 정보(성함, 연락처)만을 수집하며, 이용 목적이 달성된 후 지체 없이 파기합니다.'
+        },
+        terms: {
+          title: '이용약관',
+          body: '스튜디오 대여는 사전 인터넷 예약을 원칙으로 하며, 예약 변경 및 취소는 이용일 1일 이전까지 가능합니다. 시설 및 장비 파손 시 실비 변상이 청구될 수 있습니다.'
+        },
+        partner: {
+          title: '제휴안내',
+          body: '기업 홍보 촬영, 쇼핑몰 정기 대여, 포토그래퍼 협업 및 제휴 문의는 이메일(photo@korea.com) 또는 고객센터(1588-1588)로 연락해 주세요.'
+        },
+        facebook: {
+          title: 'THE STUDIO 페이스북',
+          body: '더 스튜디오 공식 페이스북 채널에서 최신 이벤트와 할인 소식을 확인하실 수 있습니다. (@thestudio_official)'
+        },
+        instagram: {
+          title: 'THE STUDIO 인스타그램',
+          body: '더 스튜디오 인스타그램에서 다양한 촬영 비하인드와 포트폴리오를 감상해 보세요. (@thestudio_kr)'
+        }
+      };
+
+      function openModal(title, htmlContent) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = htmlContent;
+        infoModal.classList.add('is-open');
+      }
+
+      function closeModal() {
+        infoModal.classList.remove('is-open');
+      }
+
+      document.querySelectorAll('[data-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-modal');
+          if (modalContents[key]) {
+            openModal(modalContents[key].title, modalContents[key].body);
+          }
+        });
+      });
+
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      document.getElementById('modalConfirmBtn').addEventListener('click', closeModal);
+
+      infoModal.addEventListener('click', function (e) {
+        if (e.target === infoModal) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "THE STUDIO",
+  "description": "더 스튜디오 반응형 웹 사이트 (웹 · 태블릿 · 모바일 3단계 반응형)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
